@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ninja-universe-api
+    env: node
+    plan: free
+    buildCommand: npm install --omit=dev || true
+    startCommand: node index.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: FIREBASE_PROJECT_ID
+        value: gen-lang-client-0878302267
+      - key: FIREBASE_DATABASE_ID
+        value: ai-studio-android-ninjauni-5348abea-d7ca-4ee4-ae91-9131587f81e9
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: ADMIN_SECRET
+        sync: false
+      - key: CLIENT_API_KEY
+        sync: false
